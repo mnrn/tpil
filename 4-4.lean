@@ -110,7 +110,7 @@ example : (∃ x, p x → r) ↔ (∀ x, p x) → r :=
     (fun h1 : (∀ x, p x) → r =>
      show ∃ x, p x → r from
        byCases
-         (fun hap : ∀ x, p x => ⟨a, λ h' => h1 hap⟩)
+         (fun hap : ∀ x, p x => ⟨a, λ _h' => h1 hap⟩)
          (fun hnap : ¬ ∀ x, p x =>
           byContradiction
             (fun hnex : ¬ ∃ x, p x → r =>

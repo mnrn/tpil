@@ -81,6 +81,8 @@ namespace TeachCalc
 def divides (x y : Nat) : Prop :=
   ∃ k, k*x = y
 
+set_option linter.defProp false
+
 def divides_trans (h₁ : divides x y) (h₂ : divides y z) : divides x z :=
   let ⟨k₁, d₁⟩ := h₁
   let ⟨k₂, d₂⟩ := h₂
